@@ -1,0 +1,62 @@
+"""Evidence-backed configuration inventory, not an executable training configuration.
+
+None means unresolved. Published settings and observed repository values are
+separate; do not merge them implicitly. No upstream code has been downloaded.
+See PAPER_SUMMARY.md and the shared evaluation protocol before using this record.
+"""
+
+CONFIG = {'method': 'CLoRA',
+ 'survey_rows': [10],
+ 'provenance': {'repository': 'https://github.com/sutakori/CLoRA',
+                'review_date': '2026-11-29',
+                'commit': None,
+                'code_present': False,
+                'source_status': 'Web inspection, mutable branch; acquisition blocked'},
+ 'sources': {'paper': {'url': 'https://aclanthology.org/2025.acl-long.940.pdf',
+                       'location': 'Section 5.2, Table 5'},
+             'repository': {'url': 'https://github.com/sutakori/CLoRA', 'location': 'README.md'},
+             'code': {'url': 'https://github.com/sutakori/CLoRA/blob/main/clora.py',
+                      'location': 'clora.py'},
+             'additional_code': ['https://github.com/sutakori/CLoRA/blob/main/README.md']},
+ 'published': {'backbone': 'T5-large',
+               'epochs': 1,
+               'learning_rate': 0.001,
+               'batch_size': 64,
+               'dropout': 0.1,
+               'weight_decay': 0,
+               'lora_rank': 8,
+               'regularization_dimension': 256},
+ 'repository_observed': {'scope': 'Wrapper API defaults; not a training profile',
+                         'wrapper': 'CLoraWrapper',
+                         'required_argument': 'k',
+                         'lambda_default': 1,
+                         'adapter_name_default': 'default',
+                         'readme_example_k': 512},
+ 'proposed_evaluation': {'protocol': '../../docs/evaluation_strategy.md',
+                         'overrides_applied': False,
+                         'seeds': [17, 42, 1234]},
+ 'environment': {'dependencies': 'torch and PEFT; compatible versions not pinned by wrapper',
+                 'hardware_report': 'Not resolved for selected CL profile'},
+ 'launch_command_template': None,
+ 'launch_status': 'NOT VALIDATED; code acquisition and path configuration required',
+ 'unresolved_fields': ['precision',
+                       'seed_set',
+                       'optimizer_betas',
+                       'optimizer_epsilon',
+                       'tokenizer_revision',
+                       'model_revision',
+                       'dataset_revision',
+                       'split_hashes',
+                       'effective_optimizer_after_deepspeed_overrides',
+                       'lora_rank_if_not_above',
+                       'target_modules_if_not_above',
+                       'weight_decay_if_not_above',
+                       'generation_if_not_above',
+                       'all_order_specific_configs'],
+ 'discrepancies_and_limitations': ['Paper CL k=256 differs from README illustrative k=512.',
+                                   'Wrapper uses private PEFT API and returns tuples; trainer '
+                                   'compatibility needs validation.',
+                                   'Explicitly restore auxiliary regularization state on resume; '
+                                   'wrapper save_pretrained only delegates/merges PEFT weights.',
+                                   'A CL trainer, data loader, checkpoint strategy and coefficients '
+                                   'must be supplied before running.']}

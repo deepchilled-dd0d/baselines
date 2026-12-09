@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "survey_file": "docs/Paper survey - main picks.csv",
+  "survey_sha256": "b3da75da8e6fc83784b5c5872c0000c2b571fe2d6744a169f3092f25997462db",
+  "review_date": "2026-11-29",
+  "acquisition_note": "All git clone attempts failed: github.com DNS unavailable. Escalation rejected by environment approval policy. Browser host unavailable. Folders contain review artifacts only, not upstream implementations. Web source references are mutable and NOT commit-pinned.",
+  "baselines": [
+    {
+      "method": "ProgressivePrompts",
+      "survey_rows": [
+        1
+      ],
+      "repository_url": "https://github.com/arazd/ProgressivePrompts.git",
+      "observed_branch": "main",
+      "paper_url": "https://arxiv.org/html/2301.12314",
+      "path": "baselines/ProgressivePrompts",
+      "status": "acquisition_blocked",
+      "commit": null,
+      "retrieved_at": null,
+      "license": null,
+      "implementation_status": "training_workflow_advertised_not_locally_verified",
+      "web_inspected_paths": [
+        "README.md"
+      ],
+      "failure": "Could not resolve host: github.com",
+      "paper_title": "Progressive Prompts: Continual Learning for Language Models",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "method": "O-LoRA",
+      "survey_rows": [
+        2
+      ],
+      "repository_url": "https://github.com/cmnfriend/O-LoRA.git",
+      "observed_branch": "main",
+      "paper_url": "https://aclanthology.org/2023.findings-emnlp.715.pdf",
+      "path": "baselines/O-LoRA",
+      "status": "acquisition_blocked",
+      "commit": null,
+      "retrieved_at": null,
+      "license": "MIT (repository navigation)",
+      "implementation_status": "training_workflow_advertised_not_locally_verified",
+      "web_inspected_paths": [
+        "scripts/order_1.sh",
+        "src/run_uie_lora.py"
+      ],
+      "failure": "Could not resolve host: github.com",
+      "paper_title": "Orthogonal Subspace Learning for Language Model Continual Learning",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "method": "N-LoRA",
+      "survey_rows": [
+        3
+      ],
+      "repository_url": "https://github.com/PKU-YuanGroup/N-LoRA.git",
+      "observed_branch": "main",
+      "paper_url": "https://aclanthology.org/2025.coling-main.286.pdf",
+      "path": "baselines/N-LoRA",
+      "status": "acquisition_blocked",
+      "commit": null,
+      "retrieved_at": null,
+      "license": null,
+      "implementation_status": "training_workflow_advertised_not_locally_verified",
+      "web_inspected_paths": [
+        "scripts/order_1.sh",
+        "src/run_N_lora.py"
+      ],
+      "failure": "Could not resolve host: github.com",
+      "paper_title": "Is Parameter Collision Hindering Continual Learning in LLMs?",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "method": "GORP",
+      "survey_rows": [
+        4
+      ],
+      "repository_url": "https://github.com/Wcxwcxw/GORP.git",
+      "observed_branch": "main",
+      "paper_url": "https://aclanthology.org/2025.acl-long.721.pdf",
+      "path": "baselines/GORP",
+      "status": "acquisition_blocked",
+      "commit": null,
+      "retrieved_at": null,
+      "license": null,
+      "implementation_status": "training_workflow_advertised_not_locally_verified",
+      "web_inspected_paths": [
+        "scripts/order_1.sh",
+        "scripts/run.sh"
+      ],
+      "failure": "Could not resolve host: github.com",
+      "paper_title": "Continual Gradient Low-Rank Projection Fine-Tuning for LLMs (GORP)",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "method": "FOREVER",
+      "survey_rows": [
+        5
+      ],
+      "repository_url": "https://github.com/WoodScene/FOREVER.git",
+      "observed_branch": "main",
+      "paper_url": "https://arxiv.org/html/2601.03938v2",
+      "path": "baselines/FOREVER",
+      "status": "acquisition_blocked",
+      "commit": null,
+      "retrieved_at": null,
+      "license": null,
+      "implementation_status": "training_workflow_advertised_not_locally_verified",
+      "web_inspected_paths": [
+        "scripts/run_train_cl_ours_qwen.sh"
+      ],
+      "failure": "Could not resolve host: github.com",
+      "paper_title": "FOREVER: Forgetting Curve-Inspired Memory Replay for Language Model Continual Learning",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "method": "SAFM",
+      "survey_rows": [
+        6
+      ],
+      "repository_url": "https://github.com/OzymandiasChen/SAFM.git",
+      "observed_branch": "main",
+      "paper_url": "https://aclanthology.org/2026.eacl-long.37.pdf",
+      "path": "baselines/SAFM",
+      "status": "acquisition_blocked",
+      "commit": null,
+      "retrieved_at": null,
+      "license": null,
+      "implementation_status": "training_workflow_advertised_not_locally_verified",
+      "web_inspected_paths": [
+        "SAFM/settings_myadaptor.py"
+      ],
+      "failure": "Could not resolve host: github.com",
+      "paper_title": "Sparse Adapter Fusion for Continual Learning in NLP",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "method": "SEEKR",
+      "survey_rows": [
+        7
+      ],
+      "repository_url": "https://github.com/jinghan1he/SEEKR.git",
+      "observed_branch": "main",
+      "paper_url": "https://aclanthology.org/2024.emnlp-main.190.pdf",
+      "path": "baselines/SEEKR",
+      "status": "acquisition_blocked",
+      "commit": null,
+      "retrieved_at": null,
+      "license": "Apache-2.0 (repository navigation)",
+      "implementation_status": "training_workflow_advertised_not_locally_verified",
+      "web_inspected_paths": [
+        "scripts/exp_seq_seekr.sh"
+      ],
+      "failure": "Could not resolve host: github.com",
+      "paper_title": "SEEKR: Selective Attention-Guided Knowledge Retention for Continual Learning of Large Language Models",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "method": "HiVe",
+      "survey_rows": [
+        8
+      ],
+      "repository_url": "https://github.com/HyeonJikBae/HiVe.git",
+      "observed_branch": "main",
+      "paper_url": "https://aclanthology.org/2026.emnlp-main.1951.pdf",
+      "path": "baselines/HiVe",
+      "status": "acquisition_blocked",
+      "commit": null,
+      "retrieved_at": null,
+      "license": null,
+      "implementation_status": "training_workflow_advertised_not_locally_verified",
+      "web_inspected_paths": [
+        "README.md"
+      ],
+      "failure": "Could not resolve host: github.com",
+      "paper_title": "HiVe: Beyond Static Prompts for Multitask Learning via Hierarchy-based Vertical Mixture-of-Experts",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "method": "GainLoRA",
+      "survey_rows": [
+        9,
+        11
+      ],
+      "repository_url": "https://github.com/liangyanshuo/gainlora.git",
+      "observed_branch": "master",
+      "paper_url": "https://arxiv.org/html/2505.15424v2",
+      "path": "baselines/GainLoRA",
+      "status": "acquisition_blocked",
+      "commit": null,
+      "retrieved_at": null,
+      "license": null,
+      "implementation_status": "training_workflow_advertised_not_locally_verified",
+      "web_inspected_paths": [
+        "README.md"
+      ],
+      "failure": "Could not resolve host: github.com",
+      "paper_title": "Gated Integration of Low-Rank Adaptation for Continual Learning of Large Language Models",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "method": "CLoRA",
+      "survey_rows": [
+        10
+      ],
+      "repository_url": "https://github.com/sutakori/CLoRA.git",
+      "observed_branch": "main",
+      "paper_url": "https://aclanthology.org/2025.acl-long.940.pdf",
+      "path": "baselines/CLoRA",
+      "status": "acquisition_blocked",
+      "commit": null,
+      "retrieved_at": null,
+      "license": "MIT (repository navigation)",
+      "implementation_status": "wrapper_only",
+      "web_inspected_paths": [
+        "clora.py",
+        "README.md"
+      ],
+      "failure": "Could not resolve host: github.com",
+      "paper_title": "Controlled Low-Rank Adaptation with Subspace Regularization for Continued Training on Large Language Models",
+      "reviewed_at": "2026-11-29"
+    }
+  ]
+}

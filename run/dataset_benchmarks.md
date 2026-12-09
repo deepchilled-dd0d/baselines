@@ -1,0 +1,28 @@
+# Four-task dataset and benchmark
+
+This phase uses DBpedia → Amazon Reviews → Yahoo Answers → AG News. The sequence matches order 1 in the checked-out O-LoRA and GORP launchers, while Progressive Prompts' T5 loader can handle the same four classification tasks under slightly different names. We chose the four-task sequence so that each method can be exercised through a complete succession of task boundaries; a 15-task study remains a later extension, since it would first need a shared manifest and additional integration for the prompt implementation.
+
+| Position | Task | O-LoRA and GORP name | Progressive Prompts name | Classes | O-LoRA/GORP train examples | Derived validation / test examples |
+|---|---|---|---|---:|---:|---:|
+| 1 | DBpedia ontology | `dbpedia` | `dbpedia_14` | 14 | 14,000 | 2,800 / 2,800 |
+| 2 | Amazon review rating | `amazon` | `amazon` | 5 | 5,000 | 1,000 / 1,000 |
+| 3 | Yahoo Answers topic | `yahoo` | `yahoo_answers_topics` | 10 | 10,000 | 2,000 / 2,000 |
+| 4 | AG News topic | `agnews` | `ag_news` | 4 | 4,000 | 800 / 800 |
+
+The counts above describe the files bundled with O-LoRA and GORP, not the data Progressive Prompts retrieves from Hugging Face. The source collections trace to Zhang, Zhao, and LeCun's [text-classification benchmarks](https://arxiv.org/abs/1509.01626); the prompt repository explains its [Hugging Face datasets and bundled Amazon archive](../baselines/ProgressivePrompts/upstream/README.md). The [O-LoRA](../baselines/O-LoRA/upstream/scripts/order_1.sh) and [GORP](../baselines/GORP/upstream/scripts/order_1.sh) order-1 launchers, their task configs, and the [prompt dataset loader](../baselines/ProgressivePrompts/upstream/T5_codebase/t5_dataset.py) are the direct sources for the task mapping.
+
+## Split audit and the derived UIE data
+
+The four O-LoRA data files are byte-for-byte identical to their GORP counterparts, including the label files. Within **each** task, however, the upstream `dev.json` and `test.json` files are also identical. Both UIE loaders use `"sampling strategy": "full"` for these configs, which means their `max_num_instances_per_task` setting does not cap the training data; the test loader likewise reads the complete test file. These facts were checked against the local JSON and the [UIE loader](../baselines/O-LoRA/upstream/src/uie_dataset_lora.py), and they make an unqualified validation/test comparison misleading.
+
+The O-LoRA and GORP wrappers therefore create a **derived** dataset without editing the upstream files. They retain each original training set, then select 200 examples per class for validation and another 200 per class for test from the original test pool, using a fixed split seed of 17. The selected sets are disjoint from one another and from training under both full-example and normalized-text hashes. The generator checks that the two repositories supplied identical source files and writes the source hashes, selected example hashes, split sizes, and seed to `_prepared/manifest.json` beneath each run's output folder. It also writes one-task configs so that every matrix cell measures exactly one task; the authors' order-1 test configs accumulate earlier tasks and cannot be used directly as single-task cells.
+
+Progressive Prompts follows a different path: its T5 loader samples up to 1,000 training examples per class from the Hugging Face or archived data, then divides a selected part of the upstream test split into its own validation and test subsets. The launcher keeps that behavior and evaluates all four tasks after every boundary. Its examples, preprocessing, label wording, and validation split have **not** been shown to match the derived UIE data, so this phase yields two internally consistent UIE runs and one method-native prompt run, rather than a controlled three-way result.
+
+## Scores to retain
+
+After each task, evaluate all four tasks and form `R[t,i]`, where `t` is the completed task and `i` is the evaluated task. The scripts produce the 4 × 4 post-training matrix, while [summarize.py](summarize.py) reports its final mean, backward transfer `mean_{i<4}(R[4,i] - R[i,i])`, and forgetting `mean_{i<4}(max_{k=i..4} R[k,i] - R[4,i])`. Progressive Prompts returns accuracy as a fraction, which the summarizer converts to a percentage; O-LoRA and GORP return normalized exact match on generated labels, already expressed as a percentage. A pretraining row and forward transfer are outside the current wrapper and should not be inferred from these files.
+
+For a first feasibility run, use T5-large, one training epoch per task, rank 8 for the low-rank methods, source length 512, maximum generation length 50, and training seed 17. The prompt method has a different effective batch and tuning schedule from the UIE methods, while GORP updates additional projected parameters and needs the checkpoint repair described in [baselines.md](baselines.md); these differences belong beside any reported score. The [evaluation strategy](../docs/evaluation_strategy.md) sets out the broader controlled protocol and resource measurements, which the present launchers do not yet implement.
+
+The checked-out source revisions are Progressive Prompts `01572d6a73c0576b070ceee00dbe4f5bc278423f`, O-LoRA `07117e1fc4a5f5ad9308a815a42cee8f46502dc8`, and GORP `d4dbcdde8df6faea54c39823379a3003296fec7f`. Their public sources are the [Progressive Prompts repository](https://github.com/arazd/ProgressivePrompts), [O-LoRA repository](https://github.com/cmnfriend/O-LoRA), and [GORP repository](https://github.com/Wcxwcxw/GORP); the corresponding papers are [Razdaibiedina et al.](https://arxiv.org/abs/2301.12314), [Wang et al.](https://arxiv.org/abs/2310.14152), and [Wang et al.](https://aclanthology.org/2025.acl-long.721/).

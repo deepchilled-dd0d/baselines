@@ -1,0 +1,61 @@
+"""Evidence-backed configuration inventory, not an executable training configuration.
+
+None means unresolved. Published settings and observed repository values are
+separate; do not merge them implicitly. No upstream code has been downloaded.
+See PAPER_SUMMARY.md and the shared evaluation protocol before using this record.
+"""
+
+CONFIG = {'method': 'HiVe',
+ 'survey_rows': [8],
+ 'provenance': {'repository': 'https://github.com/HyeonJikBae/HiVe',
+                'review_date': '2026-11-29',
+                'commit': None,
+                'code_present': False,
+                'source_status': 'Web inspection, mutable branch; acquisition blocked'},
+ 'sources': {'paper': {'url': 'https://aclanthology.org/2026.emnlp-main.1951.pdf',
+                       'location': 'Section 4; Appendix D, Tables 8–9'},
+             'repository': {'url': 'https://github.com/HyeonJikBae/HiVe', 'location': 'README.md'},
+             'code': {'url': 'https://github.com/HyeonJikBae/HiVe/blob/main/README.md',
+                      'location': 'README.md'},
+             'additional_code': []},
+ 'published': {'backbone': 'Llama-3.2-1B-Instruct',
+               'learning_rate': 0.003,
+               'batch_size_reported': 16,
+               'gradient_accumulation_steps': 16,
+               'training_steps': 1000,
+               'warmup_steps': 100,
+               'max_sequence_length': {'MRQA': 512, 'summarization': 768},
+               'max_new_tokens': {'MRQA': 100, 'summarization': 128},
+               'prompt_length': 40,
+               'low_rank_dimension': 36,
+               'prompt_counts': [1, 2, 6],
+               'num_beams': 1,
+               'do_sample': False,
+               'hardware': '1 RTX PRO 6000 Blackwell'},
+ 'repository_observed': {'scope': 'README environment and commands only; launch script unavailable '
+                                  'through web'},
+ 'proposed_evaluation': {'protocol': '../../docs/evaluation_strategy.md',
+                         'overrides_applied': False,
+                         'seeds': [17, 42, 1234]},
+ 'environment': {'dependencies': 'Python 3.10.19; torch 2.9.1+cu130; CUDA 13.0 (README)',
+                 'hardware_report': 'Paper: 1 RTX PRO 6000 Blackwell'},
+ 'launch_command_template': 'bash scripts/run_mrqa.sh',
+ 'launch_status': 'NOT VALIDATED; code acquisition and path configuration required',
+ 'unresolved_fields': ['precision',
+                       'seed_set',
+                       'optimizer_betas',
+                       'optimizer_epsilon',
+                       'tokenizer_revision',
+                       'model_revision',
+                       'dataset_revision',
+                       'split_hashes',
+                       'effective_optimizer_after_deepspeed_overrides',
+                       'lora_rank_if_not_above',
+                       'target_modules_if_not_above',
+                       'weight_decay_if_not_above',
+                       'generation_if_not_above',
+                       'all_order_specific_configs'],
+ 'discrepancies_and_limitations': ['Sequential conversion is a new experimental variant; retain native '
+                                   'multitask evaluation.',
+                                   'Batch-size semantics and stage allocation require launcher audit '
+                                   'before deriving effective batch size.']}
